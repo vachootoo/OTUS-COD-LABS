@@ -775,6 +775,8 @@ end
 
 ## 6. Проверка
 
+Проверяем BGP соседство для шлюза, который будет осуществлять маршрутизацию между vrf A и vrf B
+
 ```
 Leaf-3#show ip bgp summary vrf A
 BGP summary information for VRF A
