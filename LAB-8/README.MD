@@ -1046,7 +1046,8 @@ Host-A-1> ping 172.16.20.100
 84 bytes from 172.16.20.100 icmp_seq=4 ttl=59 time=44.898 ms
 84 bytes from 172.16.20.100 icmp_seq=5 ttl=59 time=35.995 ms
 ```
-Убеждаемся что связь идет через шлюз
+Убеждаемся что связь осуществляется через шлюз
+
 ```
 Host-A-1> trace 172.16.20.100
 trace to 172.16.20.100, 8 hops max, press Ctrl+C to stop
