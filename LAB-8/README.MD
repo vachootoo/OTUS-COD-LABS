@@ -893,4 +893,104 @@ AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Li
 
 
 ```
+Проверяем наш Border Leaf (Leaf3)
 
+```
+show ip bgp vrf A
+BGP routing table information for VRF A
+Router identifier 172.16.10.254, local AS number 65103
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      0.0.0.0/0              10.0.100.2            0       -          100     0       65200 ?
+ * >      10.0.100.0/30          -                     -       -          -       0       i
+ * >      172.16.10.0/24         -                     -       -          -       0       i
+ *  Ec    172.16.10.0/24         10.255.0.11           0       -          100     0       65000 65101 i
+ *  ec    172.16.10.0/24         10.255.0.11           0       -          100     0       65000 65101 i
+ *  ec    172.16.10.0/24         10.255.0.12           0       -          100     0       65000 65102 i
+ *  ec    172.16.10.0/24         10.255.0.12           0       -          100     0       65000 65102 i
+
+```
+```
+Leaf-3#show ip bgp vrf B
+BGP routing table information for VRF B
+Router identifier 172.16.20.254, local AS number 65103
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      0.0.0.0/0              10.0.200.2            0       -          100     0       65200 ?
+ * >      10.0.200.0/30          -                     -       -          -       0       i
+ * >      172.16.20.0/24         -                     -       -          -       0       i
+ *  Ec    172.16.20.0/24         10.255.0.11           0       -          100     0       65000 65101 i
+ *  ec    172.16.20.0/24         10.255.0.11           0       -          100     0       65000 65101 i
+ *  ec    172.16.20.0/24         10.255.0.12           0       -          100     0       65000 65102 i
+ *  ec    172.16.20.0/24         10.255.0.12           0       -          100     0       65000 65102 i
+```
+
+Проверим таблицу маршрутизации
+
+```
+Leaf-3#show ip route vrf A
+
+VRF: A
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort:
+ B E      0.0.0.0/0 [200/0]
+           via 10.0.100.2, Vlan100
+
+ C        10.0.100.0/30
+           directly connected, Vlan100
+ C        172.16.10.0/24
+           directly connected, Vlan10
+```
+```
+Leaf-3#show ip route vrf B
+
+VRF: B
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+Gateway of last resort:
+ B E      0.0.0.0/0 [200/0]
+           via 10.0.200.2, Vlan200
+
+ C        10.0.200.0/30
+           directly connected, Vlan200
+ C        172.16.20.0/24
+           directly connected, Vlan20
+
+```
