@@ -4,7 +4,7 @@
 <summary>Spine-1</summary>
 
 ```
-Spine-1# sh run
+Spine-1#sh run
 ! Command: show running-config
 ! device: Spine-1 (vEOS-lab, EOS-4.33.1.1F)
 !
@@ -22,14 +22,14 @@ hostname Spine-1
 !
 spanning-tree mode mstp
 !
-system l1
+ system l1
    unsupported speed action error
    unsupported error-correction action error
 !
 interface Ethernet1
    mtu 9000
    no switchport
-   ip address 10.0.1.0/31   
+   ip address 10.0.1.0/31
 !
 interface Ethernet2
    mtu 9000
@@ -68,13 +68,10 @@ router bgp 65000
    neighbor EVPN ebgp-multihop 3
    neighbor EVPN send-community extended
    neighbor 10.0.1.1 remote-as 65101
-   neighbor 10.0.1.1 bfd
    neighbor 10.0.1.1 description Leaf-1
    neighbor 10.0.1.3 remote-as 65102
-   neighbor 10.0.1.3 bfd
    neighbor 10.0.1.3 description Leaf-2
    neighbor 10.0.1.5 remote-as 65103
-   neighbor 10.0.1.5 bfd
    neighbor 10.0.1.5 description Leaf-3
    neighbor 10.255.0.11 peer group EVPN
    neighbor 10.255.0.11 remote-as 65101
@@ -98,6 +95,7 @@ router multicast
       software-forwarding kernel
 !
 end
+
 ```
 
 </details>
@@ -170,13 +168,10 @@ router bgp 65000
    neighbor EVPN ebgp-multihop 3
    neighbor EVPN send-community extended
    neighbor 10.0.2.1 remote-as 65101
-   neighbor 10.0.2.1 bfd
    neighbor 10.0.2.1 description Leaf-1
    neighbor 10.0.2.3 remote-as 65102
-   neighbor 10.0.2.3 bfd
    neighbor 10.0.2.3 description Leaf-2
    neighbor 10.0.2.5 remote-as 65103
-   neighbor 10.0.2.5 bfd
    neighbor 10.0.2.5 description Leaf-3
    neighbor 10.255.0.11 peer group EVPN
    neighbor 10.255.0.11 remote-as 65101
@@ -200,6 +195,7 @@ router multicast
       software-forwarding kernel
 !
 end
+
 ```
 </details>
 
