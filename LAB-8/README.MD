@@ -682,3 +682,94 @@ end
 ```
 </details>
 
+<details>
+<summary>GW</summary>
+
+```
+GW#sh run
+! Command: show running-config
+! device: GW (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname GW
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 100,200
+!
+interface Ethernet1
+   switchport trunk allowed vlan 100,200
+   switchport mode trunk
+!
+interface Ethernet2
+   no switchport
+!
+interface Ethernet3
+!
+interface Ethernet4
+!
+interface Ethernet5
+!
+interface Ethernet6
+!
+interface Ethernet7
+!
+interface Ethernet8
+!
+interface Loopback8
+   ip address 8.8.8.8/32
+!
+interface Management1
+!
+interface Vlan100
+   ip address 10.0.100.2/30
+!
+interface Vlan200
+   ip address 10.0.200.2/30
+!
+ip routing
+!
+ip prefix-list PL-A-IN seq 10 permit 172.16.10.0/24
+ip prefix-list PL-B-IN seq 10 permit 172.16.20.0/24
+ip prefix-list PL-DEFAULT-OUT seq 10 permit 0.0.0.0/0
+!
+router bgp 65200
+   router-id 10.0.100.2
+   neighbor 10.0.100.1 remote-as 65103
+   neighbor 10.0.200.1 remote-as 65103
+   !
+   address-family ipv4
+      neighbor 10.0.100.1 activate
+      neighbor 10.0.100.1 prefix-list PL-A-IN in
+      neighbor 10.0.100.1 prefix-list PL-DEFAULT-OUT out
+      neighbor 10.0.100.1 default-originate
+      neighbor 10.0.200.1 activate
+      neighbor 10.0.200.1 prefix-list PL-B-IN in
+      neighbor 10.0.200.1 prefix-list PL-DEFAULT-OUT out
+      neighbor 10.0.200.1 default-originate
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+
+```
+</details>
+
