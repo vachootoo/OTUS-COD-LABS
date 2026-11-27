@@ -61,6 +61,7 @@ point-to-point между Leaf-3 и GW
 | Host-B-3 | 172.16.20.102 |
 
 Для VRF используется отдельный L3VNI:
+
 vrf A
 
 ```
