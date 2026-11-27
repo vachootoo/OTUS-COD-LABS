@@ -1,1 +1,688 @@
+## 5. Конфигурация устройств
+
+<details>
+<summary>Spine-1</summary>
+
+```
+Spine-1# sh run
+! Command: show running-config
+! device: Spine-1 (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Spine-1
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+interface Ethernet1
+   mtu 9000
+   no switchport
+   ip address 10.0.1.0/31   
+!
+interface Ethernet2
+   mtu 9000
+   no switchport
+   ip address 10.0.1.2/31
+!
+interface Ethernet3
+   mtu 9000
+   no switchport
+   ip address 10.0.1.4/31
+!
+interface Ethernet4
+!
+interface Ethernet5
+!
+interface Ethernet6
+!
+interface Ethernet7
+!
+interface Ethernet8
+!
+interface Loopback0
+   ip address 10.255.0.1/32
+!
+interface Management1
+!
+ip routing
+!
+router bgp 65000
+   router-id 10.255.0.1
+   timers bgp 3 9
+   maximum-paths 2
+   neighbor EVPN peer group
+   neighbor EVPN next-hop-unchanged
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop 3
+   neighbor EVPN send-community extended
+   neighbor 10.0.1.1 remote-as 65101
+   neighbor 10.0.1.1 bfd
+   neighbor 10.0.1.1 description Leaf-1
+   neighbor 10.0.1.3 remote-as 65102
+   neighbor 10.0.1.3 bfd
+   neighbor 10.0.1.3 description Leaf-2
+   neighbor 10.0.1.5 remote-as 65103
+   neighbor 10.0.1.5 bfd
+   neighbor 10.0.1.5 description Leaf-3
+   neighbor 10.255.0.11 peer group EVPN
+   neighbor 10.255.0.11 remote-as 65101
+   neighbor 10.255.0.12 peer group EVPN
+   neighbor 10.255.0.12 remote-as 65102
+   neighbor 10.255.0.13 peer group EVPN
+   neighbor 10.255.0.13 remote-as 65103
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      no neighbor EVPN activate
+      network 10.255.0.1/32
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+```
+
+</details>
+
+<details>
+<summary>Spine-2</summary>
+
+```
+Spine-2#sh run
+! Command: show running-config
+! device: Spine-2 (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Spine-2
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+interface Ethernet1
+   mtu 9000
+   no switchport
+   ip address 10.0.2.0/31
+!
+interface Ethernet2
+   mtu 9000
+   no switchport
+   ip address 10.0.2.2/31
+!
+interface Ethernet3
+   mtu 9000
+   no switchport
+   ip address 10.0.2.4/31
+!
+interface Ethernet4
+!
+interface Ethernet5
+!
+interface Ethernet6
+!
+interface Ethernet7
+!
+interface Ethernet8
+!
+interface Loopback0
+   ip address 10.255.0.2/32
+!
+interface Management1
+!
+ip routing
+!
+router bgp 65000
+   router-id 10.255.0.2
+   timers bgp 3 9
+   maximum-paths 2
+   neighbor EVPN peer group
+   neighbor EVPN next-hop-unchanged
+   neighbor EVPN update-source Loopback0
+   neighbor EVPN ebgp-multihop 3
+   neighbor EVPN send-community extended
+   neighbor 10.0.2.1 remote-as 65101
+   neighbor 10.0.2.1 bfd
+   neighbor 10.0.2.1 description Leaf-1
+   neighbor 10.0.2.3 remote-as 65102
+   neighbor 10.0.2.3 bfd
+   neighbor 10.0.2.3 description Leaf-2
+   neighbor 10.0.2.5 remote-as 65103
+   neighbor 10.0.2.5 bfd
+   neighbor 10.0.2.5 description Leaf-3
+   neighbor 10.255.0.11 peer group EVPN
+   neighbor 10.255.0.11 remote-as 65101
+   neighbor 10.255.0.12 peer group EVPN
+   neighbor 10.255.0.12 remote-as 65102
+   neighbor 10.255.0.13 peer group EVPN
+   neighbor 10.255.0.13 remote-as 65103
+   !
+   address-family evpn
+      neighbor EVPN activate
+   !
+   address-family ipv4
+      no neighbor EVPN activate
+      network 10.255.0.2/32
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+```
+</details>
+
+<details>
+<summary>Leaf-1</summary>
+
+```
+Leaf-1#sh run
+! Command: show running-config
+! device: Leaf-1 (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-1
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name vxlan10010
+!
+vlan 20
+   name vxlan10020
+!
+vlan 30
+   name vxlan10030
+!
+vrf instance A
+!
+vrf instance B
+!
+interface Ethernet1
+   mtu 9000
+   no switchport
+   ip address 10.0.1.1/31
+!
+interface Ethernet2
+   mtu 9000
+   no switchport
+   ip address 10.0.2.1/31
+!
+interface Ethernet3
+   switchport access vlan 10
+!
+interface Ethernet4
+   switchport access vlan 20
+!
+interface Ethernet5
+!
+interface Ethernet6
+   description Host-1
+!
+interface Ethernet7
+!
+interface Ethernet8
+   switchport access vlan 10
+!
+interface Loopback0
+   ip address 10.255.0.11/32
+!
+interface Management1
+!
+interface Vlan10
+   vrf A
+   ip address virtual 172.16.10.254/24
+!
+interface Vlan20
+   vrf B
+   ip address virtual 172.16.20.254/24
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 10010
+   vxlan vlan 20 vni 10020
+   vxlan vrf A vni 50010
+   vxlan vrf B vni 50020
+!
+ip virtual-router mac-address 00:1c:73:00:00:01
+!
+ip routing
+ip routing vrf A
+ip routing vrf B
+!
+router bgp 65101
+   router-id 10.255.0.11
+   timers bgp 3 9
+   maximum-paths 2
+   neighbor SPINE_EVPN peer group
+   neighbor SPINE_EVPN remote-as 65000
+   neighbor SPINE_EVPN update-source Loopback0
+   neighbor SPINE_EVPN ebgp-multihop 3
+   neighbor SPINE_EVPN send-community extended
+   neighbor 10.0.1.0 remote-as 65000
+   neighbor 10.0.1.0 description Spine-1
+   neighbor 10.0.2.0 remote-as 65000
+   neighbor 10.0.2.0 description Spine-2
+   neighbor 10.255.0.1 peer group SPINE_EVPN
+   neighbor 10.255.0.2 peer group SPINE_EVPN
+   !
+   vlan 10
+      rd 10.255.0.11:10010
+      route-target both 65000:10010
+      redistribute learned
+   !
+   vlan 20
+      rd 10.255.0.11:10020
+      route-target both 65000:10020
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE_EVPN activate
+   !
+   address-family ipv4
+      no neighbor SPINE_EVPN activate
+      network 10.255.0.11/32
+   !
+   vrf A
+      rd 10.255.0.11:50010
+      route-target import evpn 65000:50010
+      route-target export evpn 65000:50010
+      redistribute connected
+   !
+   vrf B
+      rd 10.255.0.11:50020
+      route-target import evpn 65000:50020
+      route-target export evpn 65000:50020
+      redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+
+
+```
+</details>
+
+<details>
+<summary>Leaf-2</summary>
+
+```
+Leaf-2#sh run
+! Command: show running-config
+! device: Leaf-2 (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-2
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name vxlan10010
+!
+vlan 20
+   name vxlan10020
+!
+vrf instance A
+!
+vrf instance B
+!
+interface Port-Channel6
+   description Host-1
+   switchport access vlan 10
+   !
+   evpn ethernet-segment
+      identifier 0000:0000:0000:0000:0010
+      route-target import 00:00:00:00:00:10
+   lacp system-id 0200.0000.0010
+!
+interface Ethernet1
+   mtu 9000
+   no switchport
+   ip address 10.0.1.3/31
+!
+interface Ethernet2
+   mtu 9000
+   no switchport
+   ip address 10.0.2.3/31
+!
+interface Ethernet3
+   switchport access vlan 10
+!
+interface Ethernet4
+   switchport access vlan 20
+!
+interface Ethernet5
+   description Host-2
+!
+interface Ethernet6
+   description Host-1
+   channel-group 6 mode active
+!
+interface Ethernet7
+!
+interface Ethernet8
+   switchport access vlan 20
+!
+interface Loopback0
+   ip address 10.255.0.12/32
+!
+interface Management1
+!
+interface Vlan10
+   vrf A
+   ip address virtual 172.16.10.254/24
+!
+interface Vlan20
+   vrf B
+   ip address virtual 172.16.20.254/24
+!
+interface Vlan30
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 10010
+   vxlan vlan 20 vni 10020
+   vxlan vrf A vni 50010
+   vxlan vrf B vni 50020
+!
+ip virtual-router mac-address 00:1c:73:00:00:01
+!
+ip routing
+ip routing vrf A
+ip routing vrf B
+!
+router bgp 65102
+   router-id 10.255.0.12
+   timers bgp 3 9
+   maximum-paths 2
+   neighbor SPINE_EVPN peer group
+   neighbor SPINE_EVPN remote-as 65000
+   neighbor SPINE_EVPN update-source Loopback0
+   neighbor SPINE_EVPN ebgp-multihop 3
+   neighbor SPINE_EVPN send-community extended
+   neighbor 10.0.1.2 remote-as 65000
+   neighbor 10.0.1.2 description Spine-1
+   neighbor 10.0.2.2 remote-as 65000
+   neighbor 10.0.2.2 description Spine-2
+   neighbor 10.255.0.1 peer group SPINE_EVPN
+   neighbor 10.255.0.2 peer group SPINE_EVPN
+   !
+   vlan 10
+      rd 10.255.0.12:10010
+      route-target both 65000:10010
+      redistribute learned
+   !
+   vlan 20
+      rd 10.255.0.12:10020
+      route-target both 65000:10020
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE_EVPN activate
+   !
+   address-family ipv4
+      no neighbor SPINE_EVPN activate
+      network 10.255.0.12/32
+   !
+   vrf A
+      rd 10.255.0.12:50010
+      route-target import evpn 65000:50010
+      route-target export evpn 65000:50010
+      redistribute connected
+   !
+   vrf B
+      rd 10.255.0.12:50020
+      route-target import evpn 65000:50020
+      route-target export evpn 65000:50020
+      redistribute connected
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+
+
+```
+</details>
+
+<details>
+<summary>Leaf-3</summary>
+
+```
+Leaf-3#sh run
+! Command: show running-config
+! device: Leaf-3 (vEOS-lab, EOS-4.33.1.1F)
+!
+! boot system flash:/vEOS-lab.swi
+!
+no aaa root
+!
+no service interface inactive port-id allocation disabled
+!
+transceiver qsfp default-mode 4x10G
+!
+service routing protocols model multi-agent
+!
+hostname Leaf-3
+!
+spanning-tree mode mstp
+!
+system l1
+   unsupported speed action error
+   unsupported error-correction action error
+!
+vlan 10
+   name vxlan10010
+!
+vlan 20
+   name vxlan10020
+!
+vlan 100,200
+!
+vrf instance A
+!
+vrf instance B
+!
+vrf instance TENANT
+!
+interface Ethernet1
+   description Spine-2
+   mtu 9000
+   no switchport
+   ip address 10.0.1.5/31
+!
+interface Ethernet2
+   description Spine-2
+   mtu 9000
+   no switchport
+   ip address 10.0.2.5/31
+!
+interface Ethernet3
+   switchport trunk allowed vlan 100,200
+   switchport mode trunk
+!
+interface Ethernet4
+   switchport access vlan 20
+!
+interface Ethernet5
+   description Host-1
+!
+interface Ethernet6
+!
+interface Ethernet7
+   switchport access vlan 30
+!
+interface Ethernet8
+   switchport access vlan 10
+!
+interface Loopback0
+   ip address 10.255.0.13/32
+!
+interface Management1
+!
+interface Vlan10
+   vrf A
+   ip address virtual 172.16.10.254/24
+!
+interface Vlan20
+   vrf B
+   ip address virtual 172.16.20.254/24
+!
+interface Vlan100
+   vrf A
+   ip address 10.0.100.1/30
+!
+interface Vlan200
+   vrf B
+   ip address 10.0.200.1/30
+!
+interface Vxlan1
+   vxlan source-interface Loopback0
+   vxlan udp-port 4789
+   vxlan vlan 10 vni 10010
+   vxlan vlan 20 vni 10020
+   vxlan vlan 30 vni 10030
+   vxlan vrf A vni 50010
+   vxlan vrf B vni 50020
+!
+ip virtual-router mac-address 00:1c:73:00:00:01
+!
+ip routing
+ip routing vrf A
+ip routing vrf B
+no ip routing vrf TENANT
+!
+router bgp 65103
+   router-id 10.255.0.13
+   timers bgp 3 9
+   maximum-paths 2
+   neighbor SPINE_EVPN peer group
+   neighbor SPINE_EVPN remote-as 65000
+   neighbor SPINE_EVPN update-source Loopback0
+   neighbor SPINE_EVPN ebgp-multihop 3
+   neighbor SPINE_EVPN send-community extended
+   neighbor 10.0.1.4 remote-as 65000
+   neighbor 10.0.1.4 description Spine-1
+   neighbor 10.0.2.4 remote-as 65000
+   neighbor 10.0.2.4 description Spine-2
+   neighbor 10.255.0.1 peer group SPINE_EVPN
+   neighbor 10.255.0.2 peer group SPINE_EVPN
+   !
+   vlan 10
+      rd 10.255.0.13:10010
+      route-target both 65000:10010
+      redistribute learned
+   !
+   vlan 20
+      rd 10.255.0.13:10020
+      route-target both 65000:10020
+      redistribute learned
+   !
+   address-family evpn
+      neighbor SPINE_EVPN activate
+   !
+   address-family ipv4
+      no neighbor SPINE_EVPN activate
+      network 10.255.0.13/32
+   !
+   vrf A
+      rd 10.255.0.13:50010
+      route-target import evpn 65000:50010
+      route-target export evpn 65000:50010
+      neighbor 10.0.100.2 remote-as 65200
+      redistribute connected
+      !
+      address-family ipv4
+         neighbor 10.0.100.2 activate
+   !
+   vrf B
+      rd 10.255.0.13:50020
+      route-target import evpn 65000:50020
+      route-target export evpn 65000:50020
+      neighbor 10.0.200.2 remote-as 65200
+      redistribute connected
+      !
+      address-family ipv4
+         neighbor 10.0.200.2 activate
+!
+router multicast
+   ipv4
+      software-forwarding kernel
+   !
+   ipv6
+      software-forwarding kernel
+!
+end
+
+
+```
+</details>
 
