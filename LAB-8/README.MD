@@ -994,3 +994,67 @@ Gateway of last resort:
            directly connected, Vlan20
 
 ```
+Проверки для GW
+
+```
+GW#sh ip bgp
+BGP routing table information for VRF default
+Router identifier 10.0.100.2, local AS number 65200
+Route status codes: s - suppressed contributor, * - valid, > - active, E - ECMP head, e - ECMP
+                    S - Stale, c - Contributing to ECMP, b - backup, L - labeled-unicast
+                    % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI Origin Validation codes: V - valid, I - invalid, U - unknown
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  AIGP       LocPref Weight  Path
+ * >      172.16.10.0/24         10.0.100.1            0       -          100     0       65103 i
+ * >      172.16.20.0/24         10.0.200.1            0       -          100     0       65103 i
+```
+```
+GW#sh ip route bgp
+
+VRF: default
+Source Codes:
+       C - connected, S - static, K - kernel,
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route,
+       CL - CBF Leaked Route
+
+ B E      172.16.10.0/24 [200/0]
+           via 10.0.100.1, Vlan100
+ B E      172.16.20.0/24 [200/0]
+           via 10.0.200.1, Vlan200
+```
+
+Проверка связности клиентов между двумы разными vrf
+
+```
+Host-A-1> ping 172.16.20.100
+
+84 bytes from 172.16.20.100 icmp_seq=1 ttl=59 time=37.832 ms
+84 bytes from 172.16.20.100 icmp_seq=2 ttl=59 time=37.515 ms
+84 bytes from 172.16.20.100 icmp_seq=3 ttl=59 time=38.349 ms
+84 bytes from 172.16.20.100 icmp_seq=4 ttl=59 time=44.898 ms
+84 bytes from 172.16.20.100 icmp_seq=5 ttl=59 time=35.995 ms
+```
+Убеждаемся что связь идет через шлюз
+```
+Host-A-1> trace 172.16.20.100
+trace to 172.16.20.100, 8 hops max, press Ctrl+C to stop
+ 1     *  *  *
+ 2   172.16.10.254   15.922 ms  14.595 ms  13.251 ms
+ 3   10.0.100.2   16.559 ms  15.796 ms  16.050 ms
+ 4   10.0.200.1   16.681 ms  21.635 ms  19.343 ms
+ 5   172.16.20.254   35.460 ms  34.862 ms  37.388 ms
+ 6   *172.16.20.100   30.810 ms 
+```
+
