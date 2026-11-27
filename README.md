@@ -6,4 +6,4 @@
 - [VxLAN. EVPN L3](/LAB-6/README.MD)
 - [VXLAN. Multihoming](/LAB-7/README.MD)
 - [VxLAN. Routing.](/LAB-8/README.MD)
-- [VxLAN. Routing.](/Project/README.MD)
+- [Построение геораспределенной сетевой фабрики на базе технологии VXLAN BGP EVPN Multi-Site](/Project/README.MD)
