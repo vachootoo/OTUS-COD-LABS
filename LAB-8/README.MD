@@ -773,3 +773,122 @@ end
 ```
 </details>
 
+## 6. Проверка
+
+```
+Leaf-3#show ip bgp summary vrf A
+BGP summary information for VRF A
+Router identifier 172.16.10.254, local AS number 65103
+Neighbor Status Codes: m - Under maintenance
+  Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd                                PfxAcc
+  10.0.100.2 4 65200           4930      5028    0    0 00:01:22 Estab   1    
+```
+```
+Leaf-3#show ip bgp summary vrf B
+BGP summary information for VRF B
+Router identifier 172.16.20.254, local AS number 65103
+Neighbor Status Codes: m - Under maintenance
+  Neighbor   V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
+  10.0.200.2 4 65200           4996      5102    0    0 00:05:47 Estab   1      1
+```
+
+Проверяем EVPN Type-5
+```
+Leaf-1#show bgp evpn route-type ip-prefix ipv4
+BGP routing table information for VRF default
+Router identifier 10.255.0.11, local AS number 65101
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 10.0.100.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 10.0.100.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 10.0.200.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 10.0.200.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >      RD: 10.255.0.11:50010 ip-prefix 172.16.10.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.255.0.12:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.12           -       100     0       65000 65102 i
+ *  ec    RD: 10.255.0.12:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.12           -       100     0       65000 65102 i
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >      RD: 10.255.0.11:50020 ip-prefix 172.16.20.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.255.0.12:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.12           -       100     0       65000 65102 i
+ *  ec    RD: 10.255.0.12:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.12           -       100     0       65000 65102 i
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+
+```
+
+```
+Leaf-2#show bgp evpn route-type ip-prefix ipv4
+BGP routing table information for VRF default
+Router identifier 10.255.0.12, local AS number 65102
+Route status codes: * - valid, > - active, S - Stale, E - ECMP head, e - ECMP
+                    c - Contributing to ECMP, % - Pending best path selection
+Origin codes: i - IGP, e - EGP, ? - incomplete
+AS Path Attributes: Or-ID - Originator ID, C-LST - Cluster List, LL Nexthop - Link Local Nexthop
+
+          Network                Next Hop              Metric  LocPref Weight  Path
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 0.0.0.0/0
+                                 10.255.0.13           -       100     0       65000 65103 65200 ?
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 10.0.100.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 10.0.100.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 10.0.200.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 10.0.200.0/30
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >Ec    RD: 10.255.0.11:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.11           -       100     0       65000 65101 i
+ *  ec    RD: 10.255.0.11:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.11           -       100     0       65000 65101 i
+ * >      RD: 10.255.0.12:50010 ip-prefix 172.16.10.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.255.0.13:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50010 ip-prefix 172.16.10.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ * >Ec    RD: 10.255.0.11:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.11           -       100     0       65000 65101 i
+ *  ec    RD: 10.255.0.11:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.11           -       100     0       65000 65101 i
+ * >      RD: 10.255.0.12:50020 ip-prefix 172.16.20.0/24
+                                 -                     -       -       0       i
+ * >Ec    RD: 10.255.0.13:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+ *  ec    RD: 10.255.0.13:50020 ip-prefix 172.16.20.0/24
+                                 10.255.0.13           -       100     0       65000 65103 i
+
+
+```
+
