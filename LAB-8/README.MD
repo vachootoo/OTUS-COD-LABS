@@ -1058,4 +1058,22 @@ trace to 172.16.20.100, 8 hops max, press Ctrl+C to stop
  5   172.16.20.254   35.460 ms  34.862 ms  37.388 ms
  6   *172.16.20.100   30.810 ms 
 ```
+Погасим соседство на GW
+```
+GW(config)#router bgp 65200
+GW(config-router-bgp)#neighbor 10.0.100.1 shutdown
+
+```
+Связь между vrf A и vrf B нарушена
+
+```
+Host-A-1> ping 172.16.20.100
+
+*172.16.10.254 icmp_seq=1 ttl=64 time=5.172 ms (ICMP type:3, code:0, Destination network unreachable)
+*172.16.10.254 icmp_seq=2 ttl=64 time=8.442 ms (ICMP type:3, code:0, Destination network unreachable)
+*172.16.10.254 icmp_seq=3 ttl=64 time=5.334 ms (ICMP type:3, code:0, Destination network unreachable)
+*172.16.10.254 icmp_seq=4 ttl=64 time=3.359 ms (ICMP type:3, code:0, Destination network unreachable)
+*172.16.10.254 icmp_seq=5 ttl=64 time=3.445 ms (ICMP type:3, code:0, Destination network unreachable)
+
+```
 
